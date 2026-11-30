@@ -27,5 +27,45 @@ def guessing_game():
         
 
 
-guessing_game()
+#guessing_game()
 #Just kidding, we weren't done with guessing just yet. 
+
+#Okay now for the last one
+animals = [
+    "lion", "bee", "otter", "cat", "wolf",
+    "emu", "shark", "ant", "panda", "fox",
+    "duck", "yak", "owl", "snake", "rat",
+    "deer", "frog", "orca", "bat", "goat",
+    "seal", "mole", "horse", "toad", "ape",
+    "swan", "pig", "crab", "hawk", "elk",
+    "mouse", "pony", "worm", "kiwi", "ram",
+    "dove", "lynx", "hen", "newt", "fish",
+    "slug", "hare", "moth", "ibis", "cow"
+]
+animals = sorted(animals)
+f_animals = list(filter(lambda animal: len(animal)<= 5, animals))
+print(f_animals)
+
+
+def guessing_game():
+    print(f"Alright, let's play a little game you see. I'm gonna seleect a random animals and you are gonna tryand guess it, below are teh aniamls")
+    print(f"{sorted(animals)}")
+    random_beast = random.choice(f_animals)
+    print(f"\nHere is you random beast: {random_beast}")
+    print(f"You can press q to quit anytime okay")
+    while True:
+        user_animal = input()
+        if user_animal == 'q':
+            break
+        else:
+            if user_animal == random_beast:
+                print(f"Congratulations, the animal was actually a {random_beast}")
+                break
+            elif user_animal < random_beast:
+                print(f"Yeah not quite right, choose an earlier beast") 
+            elif user_animal > random_beast:
+                print(f"Not quite right, choose a later beast")
+
+
+
+guessing_game()
