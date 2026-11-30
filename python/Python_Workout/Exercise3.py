@@ -17,3 +17,4 @@ def run_timing():
 run_timing()
 
         
+#Okay i solved the third one and it took much longer than it should, damn.
